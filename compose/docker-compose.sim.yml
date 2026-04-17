@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  gazebo:
+    build:
+      context: ..
+      dockerfile: docker/simulation/Dockerfile
+
+    container_name: ros2_gazebo
+
+    network_mode: host
+    ipc: host
+
+    environment:
+      - DISPLAY=${DISPLAY}
+      - TURTLEBOT3_MODEL=burger
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID}
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+    command: > bash -c "source /opt/source/humble/setup.bash && ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py"
+
+  rviz:
+    image: osrf/ros:humble-desktop-full
+
+    container_name: ros2_rviz
+
+    network_mode: host
+    ipc: host
+
+    environment:
+      - DISPLAY=${DISPLAY}
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID}
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+    command: > bash -c "source /opt/source/humble/setup.bash && rviz2"

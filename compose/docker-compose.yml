@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  ros2-dev:
+    build:
+      context: ..
+      dockerfile: docker/dev/Dockerfile
+
+    container_name: ros2_dev
+
+    network_mode: host
+    ipc: host
+
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID}
+
+    volumes:
+      - ../workspace:/ws
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+    stdin_open: true
+    tty: true
+
+    working_dir: /ws
+
+    command: bash

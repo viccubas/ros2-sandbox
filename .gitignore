@@ -1,0 +1,27 @@
+# ROS2 build artifacts, these are machine specific
+workspace/build/
+workspace/install/
+workspace/log/
+
+# Python
+__pycache__/
+*.pyc
+
+# VSC
+.vscode/
+
+# Devcontainer cache
+.devcontainer/.cache/
+
+# OS
+.DS_Store
+Thummbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# Temp
+*.swp
